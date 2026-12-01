@@ -18,6 +18,10 @@ Claude writes Bash commands as if the shell were bash. zsh does not split an unq
 - Arrays (`arr=(a b); for x in $arr`).
 - Text zsh never runs itself: heredoc bodies, single-quoted strings (for example a script sent over `ssh '...'`), double-quoted text, and `bash -c` commands.
 
+## When it stays out of the way
+
+If Claude Code runs its Bash tool in bash (`CLAUDE_CODE_SHELL` points at a bash binary), the hook does nothing, because bash splits words itself.
+
 ## Install
 
 ```

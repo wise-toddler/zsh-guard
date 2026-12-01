@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Deny Bash commands with zsh word-split traps: $VAR as a command word, for x in $list, set -- $s."""
 import json, os, re, sys
+# Claude Code runs its Bash tool in bash when CLAUDE_CODE_SHELL points at bash; bash word-splits, so there is nothing to guard.
+if os.environ.get("CLAUDE_CODE_SHELL", "").endswith("bash"):
+    sys.exit(0)
 d = json.load(sys.stdin)
 cmd = (d.get("tool_input") or {}).get("command") or ""
 if cmd.lstrip().startswith("bash -c") or cmd.lstrip().startswith("bash <<") or "\nbash -c" in cmd:
